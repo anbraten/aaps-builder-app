@@ -3,7 +3,7 @@ import { RequestError } from '@octokit/request-error';
 export default defineEventHandler(async (event) => {
   const cookies = parseCookies(event);
   const octokit = useGithub(event);
-  const { repoFullName, keyStore, cloudStorage, flavor, aapsRef } = await readBody<{
+  const { repoFullName, keyStore, cloudStorage, flavor, variant, aapsRef } = await readBody<{
     repoFullName: string;
     keyStore: {
       content: string;
@@ -13,12 +13,21 @@ export default defineEventHandler(async (event) => {
     };
     cloudStorage: 'google-drive' | 'dropbox' | 'github-artifact';
     flavor: 'app' | 'wear';
+    variant?: 'full' | 'aapsclient' | 'aapsclient2' | 'aapsclient3';
     aapsRef?: string;
   }>(event);
 
   const ref = aapsRef?.trim() || 'master';
   if (!/^[\w./-]{1,100}$/.test(ref)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid AndroidAPS version' });
+  }
+
+  const buildVariant = variant || 'full';
+  if (!['full', 'aapsclient', 'aapsclient2', 'aapsclient3'].includes(buildVariant)) {
+    throw createError({ statusCode: 400, statusMessage: 'Invalid variant' });
+  }
+  if (flavor === 'wear' && buildVariant !== 'full') {
+    throw createError({ statusCode: 400, statusMessage: 'The watch app can only be built as AAPS' });
   }
 
   try {
@@ -66,6 +75,8 @@ export default defineEventHandler(async (event) => {
         dropboxAccessToken: cloudStorage === 'dropbox' ? cookies.dropbox_token || '' : '',
         uploadAsArtifact: cloudStorage === 'github-artifact',
         flavor,
+        // only sent for client builds, so forks with an older build.yml (without this input) keep working for full builds
+        ...(buildVariant !== 'full' ? { variant: buildVariant } : {}),
       },
     });
     if (response.status !== 204) {

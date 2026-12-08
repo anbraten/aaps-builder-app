@@ -110,5 +110,10 @@
   "workflow_execution_failed": "The workflow execution failed. Please check the logs on GitHub for more details or ask an expert.",
   "view_logs": "View logs on GitHub",
   "reload_version": "Load version",
-  "version_not_found": "Version not found for this branch, tag or commit."
+  "version_not_found": "Version not found for this branch, tag or commit.",
+  "start_build_variant": "Build {0}",
+  "more_options": "More options",
+  "variant": "Variant",
+  "default": "Default",
+  "variant_hint": "AAPSClient is a follower app to monitor and remote control a main AAPS phone, e.g. by parents. It can be installed next to AAPS. Use AAPSClient 2 or 3 to follow more than one person."
 }

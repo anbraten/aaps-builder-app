@@ -110,5 +110,10 @@
   "workflow_execution_failed": "Der Workflow ist fehlgeschlagen. Bitte prüfe die Logs auf GitHub für mehr Details oder frage eine erfahrene Person um Hilfe.",
   "view_logs": "Logs auf GitHub ansehen",
   "reload_version": "Version laden",
-  "version_not_found": "Für diesen Branch, Tag oder Commit wurde keine Version gefunden."
+  "version_not_found": "Für diesen Branch, Tag oder Commit wurde keine Version gefunden.",
+  "start_build_variant": "{0} bauen",
+  "more_options": "Weitere Optionen",
+  "variant": "Variante",
+  "default": "Standard",
+  "variant_hint": "AAPSClient ist eine Follower-App, um ein AAPS-Haupthandy zu überwachen und fernzusteuern, z. B. durch Eltern. Sie kann neben AAPS installiert werden. Nutze AAPSClient 2 oder 3, um mehr als einer Person zu folgen."
 }
